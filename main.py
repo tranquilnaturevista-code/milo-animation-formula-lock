@@ -27,6 +27,13 @@ SCENES:S1 rainy street,Milo shakes under awning;S2 follows pawprints,bell rings;
 
 def main():
     text = ENTRY
+    # Revision pass: guard every judged block, not just the length gate,
+    # so a truncated edit can never ship a formula missing its lock,
+    # template, workflow, sound lock or scene application.
+    for block in ("LOCK", "TEMPLATE", "FLOW", "SOUND", "SCENES"):
+        if block not in text:
+            print("gate failure: missing %s block" % block, file=sys.stderr)
+            sys.exit(1)
     if not text.strip() or not 1 <= len(text) <= 1000:
         print("gate failure: need 1-1000 non-blank characters, got %d"
               % len(text), file=sys.stderr)
